@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Ahmad Wildan Abdillah</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. CONFIG --- */
+        :root {
+            --bg-dark: #050505;
+            --bg-card: #101010;
+            --neon-cyan: #00f3ff;
+            --neon-pink: #bc13fe;
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+            
+            /* Tech Colors */
+            --col-html: #E34F26;
+            --col-css: #1572B6;
+            --col-js: #F7DF1E;
+            --col-flutter: #02569B;
+            --col-vite: #646CFF;
+            --col-appsheet: #198754;
+        }
+
+        /* --- 2. GLOBAL --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden; /* Mencegah scroll horizontal yang tidak diinginkan */
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--neon-pink); border-radius: 4px; }
+
+        /* --- 3. NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: rgba(5, 5, 5, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            font-family: 'Fira Code', monospace;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-size: 0.9rem; font-weight: 500; }
+        .nav-links a:hover { color: var(--neon-cyan); text-shadow: 0 0 8px var(--neon-cyan); }
+
+        /* Hamburger Menu Icon (Hidden on Desktop) */
+        .menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        /* --- 4. HERO SECTION --- */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px 20px; /* Tambah padding top agar tidak ketutup navbar */
+        }
+
+        .hero-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 3px solid var(--neon-pink);
+            box-shadow: 0 0 25px var(--neon-pink);
+            object-fit: cover;
+            margin-bottom: 20px;
+            background: #222;
+        }
+
+        h1 { font-size: 3rem; margin-bottom: 10px; line-height: 1.2; }
+        
+        .neon-text {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        .typewriter {
+            font-family: 'Fira Code', monospace;
+            color: var(--neon-pink);
+            font-size: 1.1rem;
+            min-height: 1.5em; 
+            margin-bottom: 10px;
+        }
+
+        .btn-neon {
+            margin-top: 30px;
+            padding: 12px 30px;
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            font-weight: 600;
+            border-radius: 50px;
+            box-shadow: 0 0 10px var(--neon-cyan) inset, 0 0 10px var(--neon-cyan);
+            transition: 0.3s;
+        }
+
+        .btn-neon:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 20px var(--neon-cyan) inset, 0 0 40px var(--neon-cyan);
+        }
+
+        /* --- 5. SECTIONS --- */
+        section { padding: 80px 0; }
+        .container { width: 90%; max-width: 1100px; margin: 0 auto; }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--neon-pink);
+            margin: 10px auto 0;
+            box-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        .about-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text-dim);
+            line-height: 1.7;
+        }
+
+        /* --- 6. MARQUEE (Responsive Check) --- */
+        .marquee-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            background: linear-gradient(90deg, var(--bg-dark) 0%, transparent 10%, transparent 90%, var(--bg-dark) 100%);
+            padding: 20px 0;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            gap: 30px;
+            animation: scroll 20s linear infinite;
+        }
+        
+        .tech-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 120px; /* Ukuran sedikit diperkecil utk mobile */
+            display: flex; flex-direction: column; align-items: center;
+        }
+        
+        .tech-card i { font-size: 2.5rem; margin-bottom: 10px; }
+        .tech-card span { font-family: 'Fira Code'; font-size: 0.8rem; }
+        
+        /* Warna & Glow Tech Stack (Sama seperti sebelumnya) */
+        .html-card:hover { border-color: var(--col-html); box-shadow: 0 0 10px var(--col-html); }
+        .html-card i { color: var(--col-html); }
+        .css-card:hover { border-color: var(--col-css); box-shadow: 0 0 10px var(--col-css); }
+        .css-card i { color: var(--col-css); }
+        .js-card:hover { border-color: var(--col-js); box-shadow: 0 0 10px var(--col-js); }
+        .js-card i { color: var(--col-js); }
+        .flutter-card:hover { border-color: var(--col-flutter); box-shadow: 0 0 10px var(--col-flutter); }
+        .flutter-card i { color: var(--col-flutter); }
+        .vite-card:hover { border-color: var(--col-vite); box-shadow: 0 0 10px var(--col-vite); }
+        .vite-card i { color: var(--col-vite); }
+        .appsheet-card:hover { border-color: var(--col-appsheet); box-shadow: 0 0 10px var(--col-appsheet); }
+        .appsheet-card i { color: var(--col-appsheet); }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- 7. PORTFOLIO & CONTACT --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid #222;
+            padding: 20px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .project-card:hover { border-color: var(--neon-cyan); box-shadow: 0 5px 15px rgba(0, 243, 255, 0.1); }
+        .project-card h3 { margin-bottom: 8px; font-size: 1.3rem; color: var(--text-main); }
+        .project-card p { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 20px; }
+
+        .socials { display: flex; justify-content: center; gap: 20px; }
+        .social-btn {
+            width: 45px; height: 45px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            background: #151515;
+            color: #fff;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+        .social-btn:hover {
+            background: var(--neon-pink);
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 15px var(--neon-pink);
+            transform: translateY(-3px);
+        }
+
+        footer { text-align: center; padding: 30px; border-top: 1px solid #222; font-size: 0.8rem; color: #666; margin-top: 50px; }
+
+        /* --- 8. RESPONSIVE MEDIA QUERIES (Mobile) --- */
+        @media screen and (max-width: 768px) {
+            
+            /* Navigasi Mobile */
+            .menu-btn { display: block; } /* Tampilkan tombol burger */
+
+            .nav-links {
+                position: absolute;
+                top: 100%; /* Muncul tepat di bawah navbar */
+                left: 0;
+                width: 100%;
+                background: rgba(10, 10, 10, 0.95);
+                flex-direction: column;
+                align-items: center;
+                padding: 30px 0;
+                gap: 25px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                
+                /* Animasi Slide */
+                transform: translateY(-200%); /* Sembunyi ke atas */
+                transition: transform 0.4s ease;
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                transform: translateY(0); /* Muncul */
+            }
+
+            /* Adjust Hero */
+            h1 { font-size: 2.2rem; }
+            .hero-img { width: 130px; height: 130px; }
+            .typewriter { font-size: 1rem; }
+
+            /* Adjust Padding */
+            section { padding: 60px 0; }
+            h2 { font-size: 1.8rem; margin-bottom: 30px; }
+            
+            /* Adjust Marquee */
+            .marquee-track { gap: 20px; }
+            .tech-card { min-width: 100px; padding: 12px; }
+            .tech-card i { font-size: 2rem; }
+            
+            /* Adjust Project Card */
+            .project-grid { grid-template-columns: 1fr; } /* 1 kolom penuh di mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">&lt;Vixel /&gt;</div>
+        
+        <div class="menu-btn" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" onclick="toggleMenu()">Home</a></li>
+            <li><a href="#about" onclick="toggleMenu()">About</a></li>
+            <li><a href="#skills" onclick="toggleMenu()">Tech</a></li>
+            <li><a href="#portfolio" onclick="toggleMenu()">Projects</a></li>
+            <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <img src="https://via.placeholder.com/150" alt="Profile" class="hero-img">
+        <h1>Hi, I'm <span class="neon-text">Wildan</span></h1>
+        <div class="typewriter" id="typing-text"></div>
+        <a href="#portfolio" class="btn-neon">Lihat Project</a>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <p>
+                    Halo! Saya adalah seorang <strong>Founder & Developer</strong> di Vixel Creative. 
+                    Saya fokus menciptakan solusi digital yang cepat, responsif, dan futuristik.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>Tech Stack</h2>
+        <div class="marquee-wrapper">
+            <div class="marquee-track">
+                <div class="tech-card html-card"><i class="fab fa-html5"></i><span>HTML5</span></div>
+                <div class="tech-card css-card"><i class="fab fa-css3-alt"></i><span>CSS3</span></div>
+                <div class="tech-card js-card"><i class="fab fa-js"></i><span>JS</span></div>
+                <div class="tech-card flutter-card"><i class="fab fa-google"></i><span>Flutter</span></div>
+                <div class="tech-card vite-card"><i class="fas fa-bolt"></i><span>Vite</span></div>
+                <div class="tech-card appsheet-card"><i class="fas fa-table-columns"></i><span>AppSheet</span></div>
+                
+                <div class="tech-card html-card"><i class="fab fa-html5"></i><span>HTML5</span></div>
+                <div class="tech-card css-card"><i class="fab fa-css3-alt"></i><span>CSS3</span></div>
+                <div class="tech-card js-card"><i class="fab fa-js"></i><span>JS</span></div>
+                <div class="tech-card flutter-card"><i class="fab fa-google"></i><span>Flutter</span></div>
+                <div class="tech-card vite-card"><i class="fas fa-bolt"></i><span>Vite</span></div>
+                <div class="tech-card appsheet-card"><i class="fas fa-table-columns"></i><span>AppSheet</span></div>
+
+                <div class="tech-card html-card"><i class="fab fa-html5"></i><span>HTML5</span></div>
+                <div class="tech-card css-card"><i class="fab fa-css3-alt"></i><span>CSS3</span></div>
+                <div class="tech-card js-card"><i class="fab fa-js"></i><span>JS</span></div>
+                <div class="tech-card flutter-card"><i class="fab fa-google"></i><span>Flutter</span></div>
+                <div class="tech-card vite-card"><i class="fas fa-bolt"></i><span>Vite</span></div>
+                <div class="tech-card appsheet-card"><i class="fas fa-table-columns"></i><span>AppSheet</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="container">
+            <h2>Latest Projects</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <h3>Vixel Creative</h3>
+                    <p>Web agency profile dengan desain modern.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Puskeswan App</h3>
+                    <p>Aplikasi mobile manajemen kesehatan hewan.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Portfolio Wildan</h3>
+                    <p>Website personal dark neon responsive.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2>Connect</h2>
+            <div class="socials">
+                <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-btn"><i class="fab fa-github"></i></a>
+                <a href="#" class="social-btn"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Ahmad Wildan Abdillah</p>
+    </footer>
+
+    <script>
+        // TYPEWRITER
+        const textElement = document.getElementById('typing-text');
+        const phrases = ["Web Developer", "Flutter Enthusiast", "Founder of Vixel"];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            if (isDeleting) {
+                textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            let typeSpeed = isDeleting ? 50 : 100;
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true; typeSpeed = 2000;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false; phraseIndex = (phraseIndex + 1) % phrases.length; typeSpeed = 500;
+            }
+            setTimeout(type, typeSpeed);
+        }
+        document.addEventListener('DOMContentLoaded', type);
+
+        // RESPONSIVE MENU LOGIC
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const menuIcon = document.querySelector('.menu-btn i');
+            
+            navLinks.classList.toggle('active');
+            
+            // Ganti icon bars jadi X (times) jika aktif
+            if (navLinks.classList.contains('active')) {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-times');
+            } else {
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            }
+        }
+    </script>
+</body>
+  </html>
